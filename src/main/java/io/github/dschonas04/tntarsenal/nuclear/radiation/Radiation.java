@@ -28,7 +28,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
@@ -232,15 +231,6 @@ public final class Radiation {
     /** Die Effektstärke der Strahlung für eine Dosis, oder -1 unter 100 mSv. */
     public static int stage(float dose) {
         return dose >= 1000 ? 3 : dose >= 500 ? 2 : dose >= 250 ? 1 : dose >= 100 ? 0 : -1;
-    }
-
-    /**
-     * Strahlenkrankheit für einen Mob oder Spieler, ohne über die Dosis zu gehen, z. B. im Fallout.
-     */
-    public static void sicken(LivingEntity entity, int amplifier, int ticks) {
-        MobEffectInstance current = entity.getEffect(EFFECT);
-        if (current != null && current.getAmplifier() > amplifier) return;
-        entity.addEffect(new MobEffectInstance(EFFECT, ticks, amplifier, false, true, true));
     }
 
     public static DamageSource damage(ServerLevel level) {
